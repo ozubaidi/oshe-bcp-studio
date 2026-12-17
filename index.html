@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start it right! — OSHE &amp; BCP Studio (Frame by Frame)</title>
+  <link rel="icon" type="image/jpeg" href="assets/edy-logo-clay.jpg" />
+  <meta name="description" content="Business Sustainability Module: Generate customized HSE Policy, SOPs, HIRARC Risk Assessment, Training Logs, and 7-Section Business Impact Analysis (BIA) &amp; BCP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">
+          <img src="assets/edy-logo-clay.jpg" alt="Frame by Frame avatar logo" />
+        </span>
+        <span class="brand-text" data-i18n="brand_title">Start it right!</span>
+        <span class="brand-badge" data-i18n="brand_badge">Frame by Frame</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#setup" data-i18n="nav_setup">1. Setup</a>
+        <a href="#risk-diagnostic" data-i18n="nav_diag">2. Risk Check</a>
+        <a href="#legal-radar" data-i18n="nav_legal">3. Legal Radar</a>
+        <a href="#oshe-docs" data-i18n="nav_oshe">4. OSHE Docs</a>
+        <a href="#bcp-bia" data-i18n="nav_bia">5. BCP &amp; BIA</a>
+        <a href="#export-pack" data-i18n="nav_export">6. Export Pack</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" id="langEn" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" id="langBm" data-lang="bm" aria-pressed="false">BM</button>
+        </div>
+
+        <button class="nav-cta" id="quickPrintBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print / PDF</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#setup" data-i18n="nav_setup">1. Setup</a>
+      <a href="#risk-diagnostic" data-i18n="nav_diag">2. Risk Check</a>
+      <a href="#legal-radar" data-i18n="nav_legal">3. Legal Radar</a>
+      <a href="#oshe-docs" data-i18n="nav_oshe">4. OSHE Docs</a>
+      <a href="#bcp-bia" data-i18n="nav_bia">5. BCP &amp; BIA</a>
+      <a href="#export-pack" data-i18n="nav_export">6. Export Pack</a>
+    </div>
+  </header>
+
+  <!-- Auto-Hidden Side Navigation Tab & Drawer -->
+  <aside class="side-rail no-print" id="sideRail" aria-label="Quick section menu">
+    <button type="button" class="side-rail-tab" id="sideRailTab" aria-expanded="false" aria-controls="sideRailPanel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="side-rail-panel clay-card" id="sideRailPanel">
+      <div class="side-rail-head">
+        <strong>Quick Jump</strong>
+        <button type="button" class="btn-mini" id="sideRailPinBtn" title="Pin / Unpin menu">Pin</button>
+      </div>
+      <div class="side-rail-links">
+        <a href="#setup" data-side-jump="#setup">1. Company Profile &amp; Insurance</a>
+        <a href="#risk-diagnostic" data-side-jump="#risk-diagnostic">2. Risk Diagnostic</a>
+        <a href="#riskReportBox" data-side-jump="#riskReportBox">3. Risk Status Report &amp; Ops Study</a>
+        <a href="#actionPlanTable" data-side-jump="#actionPlanTable">4. Follow-Up Action Plan</a>
+        <a href="#legal-radar" data-side-jump="#legal-radar">5. Legal Requirement Radar</a>
+        <a href="#oshe-docs" data-side-jump="#oshe-docs" data-side-tab="policy">6. HSE Policy</a>
+        <a href="#oshe-docs" data-side-jump="#oshe-docs" data-side-tab="sop">7. SOPs</a>
+        <a href="#oshe-docs" data-side-jump="#oshe-docs" data-side-tab="hirarc">8. HIRARC Risk Assessment</a>
+        <a href="#oshe-docs" data-side-jump="#oshe-docs" data-side-tab="training">9. Training &amp; Attendance Log</a>
+        <button type="button" class="side-rail-action" id="sideStartBiaBtn">10. Start BIA Assessment Wizard</button>
+        <a href="#bcp-bia" data-side-jump="#bcp-bia">11. BIA 7-Section Workbook</a>
+        <a href="#export-pack" data-side-jump="#export-pack">12. Export &amp; 7-Day Review</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero no-print">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill" data-i18n="hero_eyebrow">Business Sustainability &amp; Compliance Module</span>
+          <h1 data-i18n="hero_title">Turn legal &amp; survival headaches into ready-to-use OSHE &amp; BCP documents.</h1>
+          <p class="hero-sub" data-i18n="hero_sub">Built for SME business owners. Configure your industry, team size, revenue tier, and financial disruption tolerance — then generate your HSE Policy, SOPs, HIRARC Risk Assessment, Training Log, and full 7-section Business Impact Analysis (BIA).</p>
+          <div class="hero-actions">
+            <a href="#setup" class="btn-primary" data-i18n="hero_cta_start">Configure Company Profile</a>
+            <a href="#bcp-bia" class="btn-secondary" data-i18n="hero_cta_bia">Jump to BIA &amp; BCP</a>
+          </div>
+        </div>
+
+        <div class="hero-stats-card clay-card">
+          <div class="live-profile-badge">
+            <span class="pulse-dot"></span>
+            <span>Live Generator Ready</span>
+          </div>
+          <div class="stat-stack">
+            <div class="stat-item">
+              <strong data-i18n="stat_docs">5 Core Docs</strong>
+              <span data-i18n="stat_docs_sub">Policy, SOP, HIRARC, Training, BCP/BIA</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat_ind">5 Industries</strong>
+              <span data-i18n="stat_ind_sub">F&amp;B, Hardware, Events, Workshop, Rental</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat_bia">7-Sheet BIA</strong>
+              <span data-i18n="stat_bia_sub">Matches standard corporate BIA workbook</span>
+            </div>
+          </div>
+          <div class="active-summary-strip" id="heroActiveSummary">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: COMPANY SETUP & FINANCIAL TOLERANCE -->
+    <section id="setup" class="section section-alt no-print">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="sec1_tag">Step 1 · Company &amp; Risk Profile</span>
+          <h2 data-i18n="sec1_title">Tell us about your business &amp; financial limits</h2>
+          <p data-i18n="sec1_sub">Every document, legal duty, and BIA threshold adapts automatically to these inputs.</p>
+        </div>
+
+        <div class="setup-grid">
+          <!-- Left: Company & Scale -->
+          <div class="clay-card form-card">
+            <div class="card-title-row">
+              <h3>Company Identity &amp; Scale</h3>
+              <span class="mono-pill">Auto-Saved</span>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Company Name</span>
+                <input type="text" id="companyName" value="Syarikat Maju Jaya Sdn Bhd" placeholder="e.g. Kedai Kopi Harmoni Sdn Bhd" />
+              </label>
+              <label class="field">
+                <span>SSM / Registration No. (Optional)</span>
+                <input type="text" id="ssmNo" value="202301012345 (1501234-K)" placeholder="e.g. 202301012345" />
+              </label>
+              <label class="field">
+                <span>Owner / Managing Director Name</span>
+                <input type="text" id="ownerName" value="Ahmad Zulkifli" placeholder="Person signing the HSE Policy" />
+              </label>
+              <label class="field">
+                <span>Appointed OSH Coordinator / PIC</span>
+                <input type="text" id="oshPic" value="Siti Nurhaliza (Ops Lead)" placeholder="Safety &amp; BCP PIC" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Premise Address / City</span>
+              <input type="text" id="companyAddress" value="No. 18, Jalan Industri 3, Kawasan Perindustrian Kuantan, Pahang" />
+            </label>
+
+            <div class="form-grid-3">
+              <label class="field">
+                <span>Industry Sector</span>
+                <select id="industrySelect">
+                  <option value="fnb">F&amp;B (Restaurant / Cafe / Catering)</option>
+                  <option value="hardware">Hardware / Retail &amp; Warehouse Store</option>
+                  <option value="events">Event Management, Stage &amp; AV</option>
+                  <option value="workshop">Workshop (Auto / Fabrication / Repair)</option>
+                  <option value="rental">Rental Machinery &amp; Equipment</option>
+                  <option value="others">Others (Describe below)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Size of Workers (Scale)</span>
+                <select id="workerScaleSelect">
+                  <option value="micro">1 – 4 Workers (Micro)</option>
+                  <option value="small" selected>5 – 19 Workers (Small SME)</option>
+                  <option value="medium">20 – 39 Workers (Medium SME)</option>
+                  <option value="large">40+ Workers (Large / Corporate)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Annual Revenue / Contract Tier</span>
+                <select id="revenueTierSelect">
+                  <option value="micro">&lt; RM300k / yr (Micro)</option>
+                  <option value="sme" selected>RM300k – RM3M / yr (SME)</option>
+                  <option value="mid">RM3M – RM20M / yr (Mid-Tier B2B)</option>
+                  <option value="major">RM20M+ / yr (Major / SLA-Bound)</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field" id="customIndustryWrap" hidden style="margin-top: 12px;">
+              <span>Describe Your Industry / Core Operations</span>
+              <input type="text" id="customIndustryDesc" placeholder="e.g. Cold-chain logistics warehouse, Dental clinic, Bakery central kitchen..." />
+            </label>
+
+            <div class="insurance-box">
+              <div class="card-title-row" style="margin-bottom: 8px;">
+                <h4 style="margin:0; font-size:0.98rem;">Insurance Coverage Check</h4>
+                <span class="doc-meta">Yes/No &amp; Adequacy</span>
+              </div>
+              <div id="insuranceCoverageList" class="insurance-list">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Business Impact Analysis (BIA) Financial Disruption Tolerance -->
+          <div class="clay-card form-card">
+            <div class="card-title-row">
+              <h3>Business Impact Analysis (BIA) — Financial Disruption Tolerance</h3>
+              <button type="button" class="btn-mini" id="resetToleranceBtn">Reset to Tier Defaults</button>
+            </div>
+            <p class="helper-text">Define the minimum, moderate, maximum tolerable, and catastrophic financial loss your business can bear during a disruption. This powers your Business Impact Analysis (BIA) Appendix.</p>
+
+            <div class="tolerance-list">
+              <label class="tolerance-row sev-1">
+                <span class="sev-badge">1 · Insignificant (Min)</span>
+                <input type="text" id="tol1" placeholder="< RM2,000" />
+              </label>
+              <label class="tolerance-row sev-2">
+                <span class="sev-badge">2 · Minor</span>
+                <input type="text" id="tol2" placeholder="RM2,000 – RM10,000" />
+              </label>
+              <label class="tolerance-row sev-3">
+                <span class="sev-badge">3 · Moderate</span>
+                <input type="text" id="tol3" placeholder="RM10,000 – RM35,000" />
+              </label>
+              <label class="tolerance-row sev-4">
+                <span class="sev-badge">4 · Major (Max Bearable)</span>
+                <input type="text" id="tol4" placeholder="RM35,000 – RM100,000" />
+              </label>
+              <label class="tolerance-row sev-5">
+                <span class="sev-badge">5 · Catastrophic</span>
+                <input type="text" id="tol5" placeholder="> RM100,000 (Survival Threat)" />
+              </label>
+            </div>
+
+            <div class="form-grid-2" style="margin-top: 14px;">
+              <label class="field">
+                <span>Max Tolerable Downtime (MTPD Target)</span>
+                <select id="maxDowntimeSelect">
+                  <option value="Within 1 hour">Within 1 hour</option>
+                  <option value="Within 4 hours">Within 4 hours</option>
+                  <option value="Within 24 hours" selected>Within 24 hours</option>
+                  <option value="Within 48 hours">Within 48 hours</option>
+                  <option value="Within 7 days">Within 7 days</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Key Contract / SLA Note</span>
+                <input type="text" id="contractNote" placeholder="e.g. GLC vendor SLA or walk-in cashflow" />
+              </label>
+            </div>
+
+            <div class="bia-launch-bar">
+              <div>
+                <strong style="font-size:0.88rem; display:block;">Ready to map your full Business Impact Analysis (BIA)?</strong>
+                <span class="doc-meta">Walk through functions, systems, vendors, data, staffing &amp; workarounds step-by-step.</span>
+              </div>
+              <button type="button" class="btn-primary" id="startBiaWizardBtn1">Start BIA Assessment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: RISK STATUS EVALUATION, ACTION PLAN & COACHING -->
+    <section id="risk-diagnostic" class="section no-print">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="sec_diag_tag">Step 2 · Risk Status Evaluation &amp; Action Plan</span>
+          <h2 data-i18n="sec_diag_title">Quick Risk Check: Where is your company exposed?</h2>
+          <p data-i18n="sec_diag_sub">Answer 7 quick questions to get an instant Risk Status Report, see why your company is at risk, and track both in-app documentation and external actions (insurance, hiring, certs).</p>
+        </div>
+
+        <div class="diag-grid">
+          <!-- Left: 7 Diagnostic Questions -->
+          <div class="clay-card form-card">
+            <div class="card-title-row">
+              <h3>7-Point Company Risk Diagnostic</h3>
+              <button type="button" class="btn-mini btn-accent" id="evaluateRiskBtn">Evaluate Risk Status</button>
+            </div>
+            <div id="diagnosticQuestionsList" class="diag-q-list">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Right: Live Risk Report + Operational Failure Study & Custom Plan -->
+          <div class="diag-right-stack">
+            <div class="clay-card" id="riskReportBox">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="clay-card" id="opsFailureStudyBox">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Follow-Up Action Items Tracker -->
+        <div class="clay-card" style="margin-top: 22px;">
+          <div class="bia-toolbar" style="margin-bottom: 12px;">
+            <div>
+              <h3 style="margin:0;">Follow-Up Action Plan (In-App Docs &amp; External Actions)</h3>
+              <span class="helper-inline">Track both documents you can generate here and external steps like insurance, hiring/training staff, or fire/DOSH certs.</span>
+            </div>
+            <button type="button" class="btn-mini btn-accent" id="addCustomActionBtn">+ Add Custom Action</button>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="actionPlanTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Type</th>
+                  <th>Action Item</th>
+                  <th>Owner</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Go / Action</th>
+                </tr>
+              </thead>
+              <tbody id="actionPlanBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: LEGAL REQUIREMENT RADAR -->
+    <section id="legal-radar" class="section section-alt no-print">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="sec2_tag">Step 2 · Legal Requirement Radar</span>
+          <h2 data-i18n="sec2_title">What the law actually requires from your business</h2>
+          <p data-i18n="sec2_sub">Plain-English compliance breakdown based on Malaysia OSHA (Amendment) 2022, industry regulations, and your team size.</p>
+        </div>
+
+        <div class="legal-grid" id="legalRadarContainer">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: OSHE DOCUMENT GENERATOR -->
+    <section id="oshe-docs" class="section">
+      <div class="container">
+        <div class="section-head no-print">
+          <span class="section-tag" data-i18n="sec3_tag">Step 3 · OSHE Document Generator</span>
+          <h2 data-i18n="sec3_title">Your customized OSHE compliance pack</h2>
+          <p data-i18n="sec3_sub">Review, edit inline, add custom rows, and print or export as clean company documents.</p>
+        </div>
+
+        <div class="doc-tabs no-print" role="tablist" aria-label="OSHE Documents">
+          <button class="doc-tab active" data-doc-tab="policy" role="tab" aria-selected="true">1. HSE Policy</button>
+          <button class="doc-tab" data-doc-tab="sop" role="tab" aria-selected="false">2. SOPs</button>
+          <button class="doc-tab" data-doc-tab="hirarc" role="tab" aria-selected="false">3. Risk Assessment (HIRARC)</button>
+          <button class="doc-tab" data-doc-tab="training" role="tab" aria-selected="false">4. Basic Training &amp; Recording</button>
+        </div>
+
+        <div class="clay-card doc-stage" id="osheDocStage">
+          <!-- Tab 1: HSE Policy -->
+          <div class="doc-pane active" id="pane-policy"></div>
+          <!-- Tab 2: SOPs -->
+          <div class="doc-pane" id="pane-sop"></div>
+          <!-- Tab 3: HIRARC -->
+          <div class="doc-pane" id="pane-hirarc"></div>
+          <!-- Tab 4: Training -->
+          <div class="doc-pane" id="pane-training"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: BCP & BIA (7-SECTION WORKBOOK) -->
+    <section id="bcp-bia" class="section section-alt">
+      <div class="container">
+        <div class="section-head no-print">
+          <span class="section-tag" data-i18n="sec4_tag">Step 4 · Business Continuity Plan (BCP) &amp; BIA</span>
+          <h2 data-i18n="sec4_title">Business Impact Analysis &amp; Continuity Builder</h2>
+          <p data-i18n="sec4_sub">Mapped directly to the 7-section BIA workbook: Business Functions, System/Vendor/Internal Dependencies, Sensitive Data, Staffing SPOF, and Workaround Strategy.</p>
+        </div>
+
+        <!-- BIA Summary KPIs -->
+        <div class="bia-kpi-strip" id="biaKpiStrip"></div>
+
+        <!-- BIA Sheet Selector Tabs (Matches the 7 Sheets + Appendix) -->
+        <div class="doc-tabs bia-tabs no-print" role="tablist" aria-label="BIA Workbook Sections">
+          <button class="doc-tab active" data-bia-tab="sec1">1. Business Function</button>
+          <button class="doc-tab" data-bia-tab="sec2">2. System Dependencies</button>
+          <button class="doc-tab" data-bia-tab="sec3">3. Vendor / Contractor</button>
+          <button class="doc-tab" data-bia-tab="sec4">4. Internal Dependencies</button>
+          <button class="doc-tab" data-bia-tab="sec5">5. Sensitive Data</button>
+          <button class="doc-tab" data-bia-tab="sec6">6. Staffing &amp; SPOF</button>
+          <button class="doc-tab" data-bia-tab="sec7">7. Workaround &amp; BCP</button>
+          <button class="doc-tab" data-bia-tab="appendix">Appendix: Impact Matrix</button>
+        </div>
+
+        <div class="clay-card doc-stage" id="biaStage">
+          <div class="bia-toolbar no-print">
+            <div>
+              <strong id="biaActiveSectionTitle">Section 1: Business Function &amp; Criticality</strong>
+              <span class="helper-inline" id="biaActiveSectionHint">Rate Impact Severity (1–5) &amp; MTPD; Overall MTPD &amp; Criticality auto-calculate.</span>
+            </div>
+            <div class="bia-toolbar-actions">
+              <button type="button" class="btn-mini btn-accent" id="startBiaWizardBtn2">Start BIA Assessment Wizard</button>
+              <button type="button" class="btn-mini" id="addBiaFunctionBtn">+ Quick Add Row</button>
+              <button type="button" class="btn-mini" id="exportBiaCsvBtn">Export BIA Workbook (CSV)</button>
+            </div>
+          </div>
+
+          <div id="biaTableContainer" class="bia-table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6: EXPORT, 7-DAY REVIEW & ASSISTANCE -->
+    <section id="export-pack" class="section no-print">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-i18n="sec5_tag">Step 6 · Export, 7-Day Consultant Review &amp; Assistance</span>
+          <h2 data-i18n="sec5_title">Download your pack or submit for a 7-working-day review</h2>
+          <p data-i18n="sec5_sub">Everything is stored locally in your browser. Print to PDF, export your BIA to CSV, or send your Risk Report for a 7-working-day operational review.</p>
+        </div>
+
+        <div class="export-grid">
+          <div class="clay-card export-card">
+            <span class="export-badge badge-emerald">PDF / Print</span>
+            <h3>Print Full OSHE &amp; BCP Pack</h3>
+            <p>Generates a clean, formatted printout of your HSE Policy, SOPs, HIRARC table, Training Log, and BCP Summary ready to sign and file.</p>
+            <button type="button" class="btn-primary" id="printFullPackBtn">Print / Save as PDF</button>
+          </div>
+
+          <div class="clay-card export-card">
+            <span class="export-badge badge-blue">Excel / CSV</span>
+            <h3>Export 7-Section BIA Workbook</h3>
+            <p>Downloads all 7 BIA sections (Business Functions, Systems, Vendors, Internal, Sensitive Data, Staffing SPOF, Workaround) as a structured CSV file.</p>
+            <button type="button" class="btn-secondary" id="exportBiaCsvBtn2">Download BIA (.csv)</button>
+          </div>
+
+          <div class="clay-card export-card">
+            <span class="export-badge badge-terracotta">Backup / Reset</span>
+            <h3>Save or Reset Workspace</h3>
+            <p>Export your entire company OSHE + BIA configuration as JSON to reuse later, or reset to industry template defaults.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-mini" id="exportJsonBtn">Export JSON</button>
+              <button type="button" class="btn-mini btn-danger" id="resetAllBtn">Reset Defaults</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Working-Day Consultant Review & Assistance (At the End) -->
+        <div class="clay-card coaching-card" style="margin-top: 24px;">
+          <div class="card-title-row">
+            <div>
+              <h3 style="margin-bottom:4px;">Submit Risk Report for 7-Working-Day Review &amp; Assistance</h3>
+              <span class="doc-meta">Step A: Send your Risk &amp; Operational Report for review (takes up to 7 working days) · Step B: Optional consultation, operational assessment, or deep-dive issue identification.</span>
+            </div>
+            <span class="mono-pill">7 Working Days SLA</span>
+          </div>
+
+          <p class="helper-text">Our focus is practical <strong>operational resilience</strong> for Micro &amp; SMEs. Send your report for review first; if required, we can offer follow-up assistance (consultation, operational assessment, or deep-dive issue identification) and bring in a <strong>Subject Matter Expert (SME)</strong> if detailed financial or legal input is needed.</p>
+
+          <label class="coaching-toggle">
+            <input type="checkbox" id="coachingOptIn" />
+            <span><strong>Yes, submit my Risk Report for 7-working-day review (and optionally request follow-up assistance)</strong></span>
+          </label>
+
+          <div id="coachingFields" class="coaching-fields" hidden>
+            <div class="form-grid-3">
+              <label class="field">
+                <span>Assistance Type (If Required After Review)</span>
+                <select id="assistanceType">
+                  <option value="Report Review Only (7 Working Days)">Report Review Only (7 Working Days)</option>
+                  <option value="1-on-1 Operational Consultation">1-on-1 Operational Consultation</option>
+                  <option value="On-Site / Remote Operational Assessment">On-Site / Remote Operational Assessment</option>
+                  <option value="Deep-Dive Issue Identification + SME">Deep-Dive Issue Identification (+ SME if needed)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Preferred Follow-Up Date (After 7 Working Days)</span>
+                <input type="date" id="coachingDate" />
+              </label>
+              <label class="field">
+                <span>Preferred Time</span>
+                <select id="coachingTime">
+                  <option value="10:00 AM – 11:00 AM">10:00 AM – 11:00 AM</option>
+                  <option value="2:30 PM – 3:30 PM">2:30 PM – 3:30 PM</option>
+                  <option value="4:30 PM – 5:30 PM">4:30 PM – 5:30 PM</option>
+                  <option value="8:30 PM – 9:30 PM (Evening)">8:30 PM – 9:30 PM (Evening)</option>
+                </select>
+              </label>
+            </div>
+            <label class="field" style="margin: 12px 0;">
+              <span>Key Operational Challenges / Questions for Review</span>
+              <input type="text" id="coachingNotes" placeholder="e.g. Need operational assessment for workshop SOPs, OSH-C & backup vendor plan" />
+            </label>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="copyCoachingShareBtn">Copy Report for 7-Day Review</button>
+              <button type="button" class="btn-secondary" id="emailCoachingBtn">Email Report for Review</button>
+            </div>
+            <div id="coachingShareFeedback" class="helper-inline" style="margin-top:8px; color: var(--accent-emerald); font-weight:700;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Start it right!</strong> · Frame by Frame Business Sustainability Module
+      </div>
+      <div class="footer-note">
+        Disclaimer: Templates are designed as practical SME compliance &amp; continuity starters aligned with Malaysia OSHA (Amendment) 2022 &amp; ISO 22301 BIA principles. Consult a DOSH-registered SHO/OSH-C or legal advisor for specialized high-risk operations.
+      </div>
+    </div>
+  </footer>
+
+  <!-- BIA Guided Assessment Wizard Modal -->
+  <div id="biaWizardModal" class="modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="wizTitle">
+    <div class="clay-card modal-card">
+      <div class="card-title-row">
+        <div>
+          <span class="section-tag" id="wizStepTag">Step 1 of 7</span>
+          <h3 id="wizTitle" style="margin:0;">Business Impact Analysis (BIA) Assessment Wizard</h3>
+        </div>
+        <button type="button" class="btn-mini btn-danger" id="closeBiaWizardBtn">Close ×</button>
+      </div>
+      <div class="wiz-progress-track"><div id="wizProgressBar" class="wiz-progress-fill"></div></div>
+      <div id="wizBody" class="wiz-body"></div>
+      <div class="wiz-footer">
+        <button type="button" class="btn-secondary" id="wizPrevBtn">← Previous</button>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="wizNextBtn">Next Step →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Print-All Container (populated right before printing full pack) -->
+  <div id="printAllContainer" class="print-only"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
